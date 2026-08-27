@@ -3,57 +3,52 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Аліна Суздальська — психолог та коуч · спокій моря і лісу</title>
-<meta name="description" content="Аліна Суздальська — психолог та коуч особистісного розвитку. Простір спокою, як море і ліс. Світла й темна теми, галерея, дихання хвиль." />
+<title>Аліна Суздальська — психолог та коуч особистісного розвитку</title>
+<meta name="description" content="Аліна Суздальська — психолог та коуч особистісного розвитку. Простір спокою та внутрішньої опори. Індивідуальні консультації: тривога, самооцінка, стосунки, вигорання." />
 <meta property="og:title" content="Аліна Суздальська — психолог та коуч" />
-<meta property="og:description" content="Простір спокою — як шум моря і тиша лісу. Індивідуальна робота з психологом і коучем." />
-<meta property="og:image" content="img/p1.jpg" />
+<meta property="og:description" content="Простір, де можна видихнути й почути себе. Індивідуальна робота з психологом і коучем особистісного розвитку." />
+<meta property="og:image" content="img/hero.jpg" />
 <meta property="og:type" content="website" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --font-display: 'Fraunces', Georgia, serif;
+    --font-display: 'Playfair Display', Georgia, serif;
     --font-body: 'Manrope', system-ui, sans-serif;
-    --radius: 24px;
+    --r: 20px;
     --ease: cubic-bezier(.22,.61,.36,1);
+    --maxw: 1200px;
   }
-  /* ---- LIGHT = МОРЕ ---- */
+  /* ---------- LIGHT ---------- */
   html[data-theme="light"] {
-    --bg: #EEF6F5;
-    --bg-2: #E1F0EE;
-    --surface: rgba(255,255,255,.66);
-    --surface-solid: #ffffff;
-    --ink: #10302E;
-    --muted: #4E6E6B;
-    --accent: #12A594;
-    --accent-2: #2AA9C0;
-    --sand: #E7D6B4;
-    --line: rgba(16,48,46,.12);
-    --shadow: 0 30px 70px -34px rgba(9,60,55,.5);
-    --wave-1: rgba(42,169,192,.28);
-    --wave-2: rgba(18,165,148,.34);
-    --wave-3: rgba(12,120,110,.5);
-    --glow: rgba(42,169,192,.35);
+    --bg: #F6F1E9;
+    --bg-2: #EFE7DA;
+    --paper: #FBF7F0;
+    --surface: rgba(255,255,255,.6);
+    --ink: #29231D;
+    --muted: #6F6456;
+    --accent: #B06B47;      /* clay / terracotta */
+    --accent-soft: #C98A63;
+    --sage: #7E8C6D;
+    --line: rgba(41,35,29,.12);
+    --shadow: 0 30px 70px -34px rgba(70,45,25,.42);
+    --glow: rgba(176,107,71,.16);
   }
-  /* ---- DARK = ЛІС УНОЧІ ---- */
+  /* ---------- DARK ---------- */
   html[data-theme="dark"] {
-    --bg: #08130F;
-    --bg-2: #0C1C16;
-    --surface: rgba(255,255,255,.055);
-    --surface-solid: #10221B;
-    --ink: #E9F5EF;
-    --muted: #9DB9AF;
-    --accent: #43D6B5;
-    --accent-2: #57C58E;
-    --sand: #C9B98E;
-    --line: rgba(233,245,239,.12);
+    --bg: #17130F;
+    --bg-2: #1E1813;
+    --paper: #201A14;
+    --surface: rgba(255,255,255,.05);
+    --ink: #F0E7DA;
+    --muted: #A99C8B;
+    --accent: #D69A72;
+    --accent-soft: #E0AE88;
+    --sage: #9BAA82;
+    --line: rgba(240,231,218,.13);
     --shadow: 0 34px 80px -30px rgba(0,0,0,.7);
-    --wave-1: rgba(45,120,95,.35);
-    --wave-2: rgba(30,90,72,.5);
-    --wave-3: rgba(14,52,42,.75);
-    --glow: rgba(67,214,181,.28);
+    --glow: rgba(214,154,114,.14);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -63,137 +58,156 @@
     line-height: 1.7; -webkit-font-smoothing: antialiased; overflow-x: hidden;
     transition: background .6s var(--ease), color .6s var(--ease);
   }
-  h1,h2,h3,.display { font-family: var(--font-display); font-weight: 500; line-height: 1.08; letter-spacing: -.01em; }
+  h1,h2,h3,.display { font-family: var(--font-display); font-weight: 500; line-height: 1.08; letter-spacing: -.005em; }
   a { color: inherit; text-decoration: none; }
   img { max-width: 100%; display: block; }
-  .wrap { width: min(1160px, 90vw); margin: 0 auto; }
-  .eyebrow { font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 1rem; }
-  .btn { display:inline-flex; align-items:center; gap:.5rem; padding: .85rem 1.7rem; border-radius: 100px; background: var(--accent); color: #04211C; font-weight: 600; font-size: .85rem; letter-spacing:.02em; border:none; cursor:pointer; transition: transform .25s var(--ease), box-shadow .25s, filter .25s; box-shadow: 0 16px 30px -14px var(--glow); }
-  .btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
-  .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); box-shadow: none; }
+  .wrap { width: min(var(--maxw), 90vw); margin: 0 auto; }
+  .eyebrow { font-size: .72rem; letter-spacing: .32em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  .btn { display:inline-flex; align-items:center; gap:.55rem; padding:.9rem 1.8rem; border-radius:100px; background:var(--accent); color:#fff; font-weight:600; font-size:.85rem; letter-spacing:.02em; border:none; cursor:pointer; transition: transform .25s var(--ease), box-shadow .3s, filter .25s; box-shadow: 0 16px 30px -14px var(--glow); }
+  .btn:hover { transform: translateY(-2px); filter: brightness(1.04); box-shadow: 0 22px 40px -16px var(--glow); }
+  .btn.ghost { background: transparent; color: var(--ink); border:1px solid var(--line); box-shadow:none; }
   .btn.ghost:hover { background: var(--surface); }
 
-  /* fixed background canvas layers */
-  #stars { position: fixed; inset: 0; z-index: -3; pointer-events: none; opacity: 0; transition: opacity .8s; }
-  html[data-theme="dark"] #stars { opacity: 1; }
-  .bg-grad { position: fixed; inset:0; z-index:-4; background: radial-gradient(1200px 700px at 80% -10%, var(--glow), transparent 60%), linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%); transition: background .6s var(--ease); }
+  .bg-grad { position: fixed; inset:0; z-index:-2; background: radial-gradient(1100px 600px at 78% -8%, var(--glow), transparent 60%), radial-gradient(900px 500px at 0% 100%, var(--glow), transparent 55%), linear-gradient(180deg, var(--bg), var(--bg-2)); transition: background .6s var(--ease); }
+  .grain { position: fixed; inset:0; z-index:-1; pointer-events:none; opacity:.04; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  html[data-theme="dark"] .grain { mix-blend-mode: screen; opacity:.05; }
 
-  /* scroll progress */
-  .progress { position: fixed; top:0; left:0; height:3px; width:0; z-index:70; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+  .progress { position: fixed; top:0; left:0; height:3px; width:0; z-index:70; background: linear-gradient(90deg, var(--accent), var(--sage)); }
 
-  /* ---- NAV ---- */
-  header.nav { position: fixed; inset:0 0 auto 0; z-index:60; display:flex; align-items:center; justify-content:space-between; padding: 1.1rem clamp(1.2rem,5vw,3rem); transition: background .4s, box-shadow .4s, padding .4s; }
-  header.nav.scrolled { background: var(--surface); backdrop-filter: blur(16px); box-shadow: 0 1px 0 var(--line); padding-top:.75rem; padding-bottom:.75rem; }
-  .brand { font-family: var(--font-display); font-size: 1.2rem; }
+  /* ---------- NAV ---------- */
+  header.nav { position: fixed; inset:0 0 auto 0; z-index:60; display:flex; align-items:center; justify-content:space-between; padding:1.2rem clamp(1.2rem,5vw,3rem); transition: background .4s, box-shadow .4s, padding .4s; }
+  header.nav.scrolled { background: var(--surface); backdrop-filter: blur(16px); box-shadow: 0 1px 0 var(--line); padding-top:.8rem; padding-bottom:.8rem; }
+  .brand { font-family: var(--font-display); font-size: 1.22rem; }
   .brand b { color: var(--accent); font-weight:600; }
   nav.links { display:flex; gap:2rem; align-items:center; }
   nav.links a { font-size:.83rem; color: var(--muted); position:relative; transition: color .25s; }
   nav.links a::after { content:""; position:absolute; left:0; bottom:-5px; width:0; height:1.5px; background:var(--accent); transition:width .3s var(--ease); }
   nav.links a:hover { color: var(--ink);} nav.links a:hover::after{ width:100%; }
   .nav-right { display:flex; align-items:center; gap:1rem; }
-  /* theme toggle */
-  .theme-toggle { width:58px; height:32px; border-radius:100px; border:1px solid var(--line); background: var(--surface); position:relative; cursor:pointer; flex:none; transition: background .4s; }
-  .theme-toggle .knob { position:absolute; top:3px; left:3px; width:24px; height:24px; border-radius:50%; background: var(--accent); display:grid; place-items:center; transition: transform .45s var(--ease); color:#04211C; }
+  .theme-toggle { width:56px; height:30px; border-radius:100px; border:1px solid var(--line); background: var(--surface); position:relative; cursor:pointer; flex:none; }
+  .theme-toggle .knob { position:absolute; top:2px; left:2px; width:24px; height:24px; border-radius:50%; background: var(--accent); display:grid; place-items:center; transition: transform .45s var(--ease); color:#fff; }
   html[data-theme="dark"] .theme-toggle .knob { transform: translateX(26px); }
-  .theme-toggle svg { width:14px; height:14px; }
-  .theme-toggle .sun { display:block; } .theme-toggle .moon { display:none; }
-  html[data-theme="dark"] .theme-toggle .sun { display:none; } html[data-theme="dark"] .theme-toggle .moon { display:block; }
-  @media (max-width: 880px){ nav.links { display:none; } }
+  .theme-toggle svg { width:13px; height:13px; }
+  .theme-toggle .sun{display:block}.theme-toggle .moon{display:none}
+  html[data-theme="dark"] .theme-toggle .sun{display:none} html[data-theme="dark"] .theme-toggle .moon{display:block}
+  @media (max-width: 900px){ nav.links { display:none; } .nav-cta{ display:none; } }
 
-  /* ---- HERO ---- */
-  .hero { position:relative; min-height: 100svh; display:flex; align-items:center; padding: 7rem 0 12rem; }
-  .hero-grid { position:relative; z-index:3; display:grid; grid-template-columns: 1.1fr .9fr; gap: clamp(2rem,5vw,4rem); align-items:center; width:100%; }
-  .hero h1 { font-size: clamp(2.8rem, 7vw, 5.4rem); }
+  /* ---------- HERO ---------- */
+  .hero { padding: clamp(7rem,14vw,10rem) 0 clamp(3rem,6vw,5rem); }
+  .hero-grid { display:grid; grid-template-columns: 1.02fr .98fr; gap: clamp(2rem,5vw,4.5rem); align-items:center; }
+  .hero h1 { font-size: clamp(3rem, 7.5vw, 5.6rem); }
   .hero h1 em { font-style: italic; color: var(--accent); }
-  .hero .lead { margin: 1.6rem 0 2.4rem; font-size: 1.1rem; color: var(--muted); max-width: 36ch; }
+  .hero .lead { margin: 1.7rem 0 2.4rem; font-size: 1.12rem; color: var(--muted); max-width: 40ch; }
   .hero-actions { display:flex; gap:1rem; flex-wrap:wrap; }
-  .hero-chips { display:flex; gap:.6rem; margin-top:1.8rem; flex-wrap:wrap; }
-  .chip { font-size:.74rem; letter-spacing:.04em; color:var(--muted); border:1px solid var(--line); padding:.4rem .9rem; border-radius:100px; background:var(--surface); backdrop-filter: blur(6px); }
+  .hero-meta { display:flex; gap:1.6rem; margin-top:2.2rem; padding-top:1.6rem; border-top:1px solid var(--line); flex-wrap:wrap; }
+  .hero-meta div .k { font-family:var(--font-display); font-size:1.5rem; color:var(--ink); }
+  .hero-meta div .v { font-size:.76rem; letter-spacing:.04em; color:var(--muted); text-transform:uppercase; }
 
-  /* waves canvas at bottom of hero */
-  #waves { position:absolute; left:0; right:0; bottom:0; width:100%; height:340px; z-index:1; display:block; }
-  .hero::after { content:""; position:absolute; inset:0; z-index:0; }
+  .hero-photo { position:relative; }
+  .hero-photo .shot { position:relative; border-radius: 280px 280px var(--r) var(--r); overflow:hidden; aspect-ratio: 4/5; box-shadow: var(--shadow); background: var(--paper); }
+  .hero-photo .shot img { width:100%; height:100%; object-fit:cover; object-position:center 20%; transform: scale(1.02); transition: transform 1.4s var(--ease); }
+  .hero-photo:hover .shot img { transform: scale(1.06); }
+  .hero-photo .ring { position:absolute; inset:-14px; border:1px solid var(--line); border-radius: 300px 300px 34px 34px; z-index:-1; }
+  .hero-photo .tag { position:absolute; left:-1.4rem; bottom:2rem; background: var(--paper); border:1px solid var(--line); border-radius:16px; padding:.85rem 1.15rem; box-shadow: var(--shadow); display:flex; align-items:center; gap:.7rem; }
+  .hero-photo .tag .dot { width:9px;height:9px;border-radius:50%;background:var(--sage); box-shadow:0 0 0 0 var(--sage); animation:pulse 2.4s infinite; }
+  @keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--sage) 60%,transparent)}70%{box-shadow:0 0 0 11px transparent}100%{box-shadow:0 0 0 0 transparent}}
+  .hero-photo .tag span { font-size:.78rem; color:var(--muted); }
+  @media (max-width: 900px){ .hero-grid{ grid-template-columns:1fr; } .hero-photo{ max-width:420px; margin:0 auto; } .hero .lead{ max-width:none; } }
 
-  /* ---- 3D CAROUSEL ---- */
-  .gallery { padding: clamp(3rem,7vw,6rem) 0 clamp(4rem,8vw,7rem); position:relative; z-index:3; }
-  .g-head { text-align:center; max-width:640px; margin:0 auto 2.6rem; }
-  .g-head h2 { font-size: clamp(2rem,4.6vw,3.1rem); }
-  .g-head p { color:var(--muted); margin-top:1rem; }
-  .carousel { position:relative; height: min(560px, 86vw); perspective: 1600px; overflow:hidden; }
-  .stage { position:absolute; inset:0; transform-style: preserve-3d; }
-  .slide { position:absolute; top:50%; left:50%; width: clamp(240px, 32vw, 360px); aspect-ratio: 3/4; margin-left: calc(clamp(240px,32vw,360px) / -2); margin-top: calc(min(560px,86vw) / -2 * .78); border-radius: 20px; overflow:hidden; box-shadow: var(--shadow); will-change: transform, opacity; transition: transform .7s var(--ease), opacity .7s var(--ease); cursor:grab; background: var(--surface-solid); }
-  .slide img { width:100%; height:100%; object-fit: cover; pointer-events:none; }
-  .slide::after { content:""; position:absolute; inset:0; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); border-radius:20px; }
-  .c-btn { position:absolute; top:50%; transform: translateY(-50%); z-index:20; width:52px; height:52px; border-radius:50%; border:1px solid var(--line); background: var(--surface); backdrop-filter: blur(10px); color: var(--ink); cursor:pointer; display:grid; place-items:center; transition: background .25s, transform .25s; }
-  .c-btn:hover { transform: translateY(-50%) scale(1.08); }
-  .c-btn svg { width:22px; height:22px; }
-  .c-prev { left: clamp(.4rem, 3vw, 2rem); } .c-next { right: clamp(.4rem, 3vw, 2rem); }
-  .dots { display:flex; gap:.6rem; justify-content:center; margin-top:1.8rem; }
-  .dots button { width:9px; height:9px; border-radius:50%; border:none; background: var(--line); cursor:pointer; padding:0; transition: transform .25s, background .25s; }
-  .dots button.active { background: var(--accent); transform: scale(1.4); }
-  .caption { text-align:center; margin-top:1rem; font-family:var(--font-display); font-style:italic; color:var(--muted); min-height:1.4em; }
+  /* ---------- MARQUEE ---------- */
+  .marquee { border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:1.1rem 0; overflow:hidden; white-space:nowrap; }
+  .marquee-track { display:inline-flex; gap:2.4rem; animation: slide 32s linear infinite; will-change: transform; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  .marquee span { font-family:var(--font-display); font-style:italic; font-size:1.35rem; color:var(--muted); }
+  .marquee span b { color:var(--accent); font-style:normal; font-weight:600; }
+  @keyframes slide { to { transform: translateX(-50%); } }
 
-  /* ---- SECTIONS ---- */
-  section.block { padding: clamp(4rem,9vw,7rem) 0; position:relative; z-index:3; }
+  /* ---------- SECTIONS ---------- */
+  section.block { padding: clamp(4.5rem,9vw,7.5rem) 0; position:relative; }
   .section-head { max-width:640px; margin-bottom:3rem; }
-  .section-head h2 { font-size: clamp(2rem,4.5vw,3rem); }
+  .section-head .eyebrow { display:inline-block; margin-bottom:1rem; }
+  .section-head h2 { font-size: clamp(2rem,4.6vw,3.1rem); }
   .section-head p { margin-top:1rem; color:var(--muted); }
 
-  .about-grid { display:grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem,5vw,4rem); align-items:center; }
-  .about-grid p { color:var(--muted); margin-bottom:1.1rem; }
-  .about-grid p strong { color:var(--ink); font-weight:600; }
-  .glass { background: var(--surface); backdrop-filter: blur(14px); border:1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
-  .quote-card { padding: 2.4rem; }
-  .quote-card .mark { font-family:var(--font-display); font-size:4rem; color:var(--accent); line-height:.5; }
-  .quote-card blockquote { font-family:var(--font-display); font-style:italic; font-size:1.45rem; margin:.6rem 0 1.2rem; }
-  .quote-card cite { font-style:normal; font-size:.82rem; letter-spacing:.04em; color:var(--accent); }
-  @media (max-width: 820px){ .about-grid { grid-template-columns:1fr; } }
+  /* about */
+  .about-grid { display:grid; grid-template-columns: .85fr 1.15fr; gap: clamp(2rem,5vw,4rem); align-items:center; }
+  .about-photo { border-radius: var(--r); overflow:hidden; aspect-ratio: 4/5; box-shadow: var(--shadow); }
+  .about-photo img { width:100%; height:100%; object-fit:cover; object-position:center 25%; }
+  .about-text p { color:var(--muted); margin-bottom:1.1rem; }
+  .about-text p strong { color:var(--ink); font-weight:600; }
+  .pull { font-family:var(--font-display); font-style:italic; font-size:1.5rem; color:var(--ink); line-height:1.4; margin:1.8rem 0; padding-left:1.4rem; border-left:2px solid var(--accent); }
+  @media (max-width: 820px){ .about-grid{ grid-template-columns:1fr; } .about-photo{ max-width:420px; } }
 
+  /* services */
   .cards { display:grid; grid-template-columns: repeat(3,1fr); gap:1.3rem; }
-  .card { padding: 1.9rem 1.7rem; border-radius: var(--radius); background: var(--surface); backdrop-filter: blur(12px); border:1px solid var(--line); transition: transform .35s var(--ease), box-shadow .35s; }
-  .card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
-  .card .ico { width:50px; height:50px; border-radius:14px; display:grid; place-items:center; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); margin-bottom:1.1rem; }
-  .card .ico svg { width:26px; height:26px; }
-  .card h3 { font-size:1.25rem; margin-bottom:.5rem; }
+  .card { padding:2rem 1.8rem; border-radius: var(--r); background: var(--surface); backdrop-filter: blur(10px); border:1px solid var(--line); transition: transform .35s var(--ease), box-shadow .35s, border-color .35s; }
+  .card:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+  .card .ico { width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background: color-mix(in srgb,var(--accent) 14%,transparent); color:var(--accent); margin-bottom:1.1rem; }
+  .card .ico svg{ width:26px;height:26px; }
+  .card h3 { font-size:1.28rem; margin-bottom:.5rem; }
   .card p { font-size:.92rem; color:var(--muted); }
   @media (max-width:900px){ .cards{grid-template-columns:1fr 1fr;} }
-  @media (max-width:600px){ .cards{grid-template-columns:1fr;} }
+  @media (max-width:560px){ .cards{grid-template-columns:1fr;} }
 
-  .stats { display:grid; grid-template-columns: repeat(3,1fr); gap:2rem; text-align:center; margin-top:3rem; }
+  /* ---------- GALLERY (horizontal snap) ---------- */
+  .gallery { position:relative; }
+  .g-top { display:flex; align-items:flex-end; justify-content:space-between; gap:1rem; margin-bottom:2rem; }
+  .g-controls { display:flex; gap:.6rem; }
+  .g-btn { width:48px;height:48px;border-radius:50%;border:1px solid var(--line); background:var(--surface); backdrop-filter:blur(10px); color:var(--ink); cursor:pointer; display:grid; place-items:center; transition: background .25s, transform .25s, opacity .25s; }
+  .g-btn:hover{ transform: scale(1.06); background: var(--accent); color:#fff; border-color:transparent; }
+  .g-btn svg{ width:22px;height:22px; }
+  .g-track { display:flex; gap:1.2rem; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; padding:.5rem calc((100vw - min(var(--maxw),90vw))/2 + .5rem); margin:0 calc((100vw - min(var(--maxw),90vw))/-2); -ms-overflow-style:none; scrollbar-width:none; cursor:grab; }
+  .g-track::-webkit-scrollbar{ display:none; }
+  .g-track.drag{ cursor:grabbing; scroll-behavior:auto; }
+  .g-item { flex:0 0 auto; width: clamp(240px, 30vw, 340px); aspect-ratio:3/4; border-radius: var(--r); overflow:hidden; scroll-snap-align:center; box-shadow: var(--shadow); position:relative; background:var(--paper); }
+  .g-item img { width:100%; height:100%; object-fit:cover; transition: transform .8s var(--ease); pointer-events:none; }
+  .g-item:hover img { transform: scale(1.05); }
+  .g-line { height:3px; background:var(--line); border-radius:3px; margin-top:1.8rem; overflow:hidden; }
+  .g-line i { display:block; height:100%; width:20%; background:var(--accent); border-radius:3px; transition: transform .1s linear, width .3s; }
+
+  /* stats */
+  .stats { display:grid; grid-template-columns: repeat(3,1fr); gap:2rem; text-align:center; }
   .stats .n { font-family:var(--font-display); font-size: clamp(2.4rem,5vw,3.4rem); color:var(--accent); font-variant-numeric: tabular-nums; }
   .stats .l { font-size:.8rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
-  @media(max-width:600px){ .stats{grid-template-columns:1fr; gap:1.4rem;} }
+  @media(max-width:600px){ .stats{grid-template-columns:1fr; gap:1.6rem;} }
 
+  /* quote band */
+  .band { text-align:center; }
+  .band blockquote { font-family:var(--font-display); font-style:italic; font-size: clamp(1.6rem,3.6vw,2.5rem); line-height:1.35; max-width: 22ch; margin:0 auto; }
+  .band cite { display:block; margin-top:1.6rem; font-style:normal; font-size:.82rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); }
+
+  /* contact */
   .contact { text-align:center; }
-  .contact-inner { padding: clamp(3rem,7vw,5rem) clamp(1.5rem,5vw,4rem); border-radius:34px; position:relative; overflow:hidden; }
+  .contact-inner { padding: clamp(3rem,7vw,5rem) clamp(1.5rem,5vw,4rem); border-radius:32px; background: var(--surface); backdrop-filter: blur(14px); border:1px solid var(--line); box-shadow: var(--shadow); position:relative; overflow:hidden; }
   .contact h2 { font-size: clamp(2rem,5vw,3.2rem); }
-  .contact p { color:var(--muted); max-width:46ch; margin:1.2rem auto 2.2rem; }
+  .contact p { color:var(--muted); max-width:46ch; margin:1.1rem auto 2.1rem; }
   .contact-actions { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
   .socials { display:flex; gap:1rem; justify-content:center; margin-top:2.2rem; }
-  .socials a { width:46px; height:46px; border-radius:50%; display:grid; place-items:center; background: var(--surface-solid); color:var(--accent); box-shadow: var(--shadow); transition: transform .25s; }
-  .socials a:hover { transform: translateY(-4px); }
-  .socials svg { width:20px; height:20px; }
+  .socials a { width:46px;height:46px;border-radius:50%; display:grid; place-items:center; background: var(--paper); color:var(--accent); box-shadow: var(--shadow); transition: transform .25s; }
+  .socials a:hover{ transform: translateY(-4px); }
+  .socials svg{ width:20px;height:20px; }
 
-  footer { padding: 3rem 0 2.5rem; text-align:center; color:var(--muted); font-size:.82rem; position:relative; z-index:3; }
-  footer .brand { display:inline-block; margin-bottom:.5rem; font-size:1.3rem; }
+  footer { padding:3rem 0 2.5rem; text-align:center; color:var(--muted); font-size:.82rem; }
+  footer .brand{ display:inline-block; margin-bottom:.5rem; font-size:1.3rem; }
 
-  .reveal { opacity:0; transform: translateY(28px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+  .reveal { opacity:0; transform: translateY(26px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
   .reveal.in { opacity:1; transform:none; }
-  @media (prefers-reduced-motion: reduce){ .reveal{opacity:1;transform:none;} html{scroll-behavior:auto;} .slide{transition:none;} }
+  @media (prefers-reduced-motion: reduce){ .reveal{opacity:1;transform:none;} html{scroll-behavior:auto;} .marquee-track{animation:none;} }
 </style>
 </head>
 <body>
 
 <div class="bg-grad"></div>
-<canvas id="stars"></canvas>
+<div class="grain"></div>
 <div class="progress" id="progress"></div>
 
 <header class="nav" id="nav">
   <a class="brand" href="#top">Аліна <b>Суздальська</b></a>
   <nav class="links">
-    <a href="#gallery">Галерея</a>
     <a href="#about">Про мене</a>
     <a href="#services">Напрямки</a>
+    <a href="#gallery">Галерея</a>
     <a href="#contact">Контакти</a>
   </nav>
   <div class="nav-right">
@@ -203,78 +217,54 @@
         <svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
       </span>
     </button>
-    <a class="btn" href="#contact">Записатися</a>
+    <a class="btn nav-cta" href="#contact">Записатися</a>
   </div>
 </header>
 
 <!-- HERO -->
 <section class="hero" id="top">
   <div class="wrap hero-grid">
-    <div class="hero-text reveal">
-      <p class="eyebrow">Психолог · Коуч особистісного розвитку</p>
-      <h1>Спокій, як <em>море</em><br/>і тиша <em>лісу</em></h1>
-      <p class="lead">Простір, де можна сповільнитися, видихнути й почути себе. Разом віднаходимо внутрішню опору та повертаємо смак до життя.</p>
+    <div class="reveal">
+      <p class="eyebrow" style="margin-bottom:1.4rem;">Психолог · Коуч особистісного розвитку</p>
+      <h1>Простір, де можна <em>видихнути</em> й почути себе</h1>
+      <p class="lead">Я — Аліна Суздальська. Допомагаю віднайти внутрішню опору, розібратися з тривогою та зробити крок до життя, у якому вам справді добре.</p>
       <div class="hero-actions">
         <a class="btn" href="#contact">Записатися на консультацію</a>
-        <a class="btn ghost" href="#gallery">Переглянути галерею</a>
+        <a class="btn ghost" href="#about">Дізнатися більше</a>
       </div>
-      <div class="hero-chips">
-        <span class="chip">🌊 онлайн та офлайн</span>
-        <span class="chip">🌿 українською</span>
-        <span class="chip">🕊️ безпечний простір</span>
+      <div class="hero-meta">
+        <div><div class="k">7+</div><div class="v">років практики</div></div>
+        <div><div class="k">500+</div><div class="v">проведених сесій</div></div>
+        <div><div class="k">Онлайн</div><div class="v">та офлайн · укр.</div></div>
       </div>
     </div>
-    <div class="reveal" style="justify-self:center; text-align:center;">
-      <div class="glass" style="padding:2rem; max-width:320px;">
-        <div style="font-family:var(--font-display); font-size:3.2rem; color:var(--accent); line-height:1;">7+</div>
-        <div style="color:var(--muted); font-size:.9rem; margin-top:.4rem;">років практики поруч із тими, хто шукає свій спокій</div>
-        <div style="height:1px; background:var(--line); margin:1.4rem 0;"></div>
-        <div style="font-style:italic; font-family:var(--font-display); font-size:1.1rem;">«Дозвольте собі просто бути.»</div>
-      </div>
+    <div class="hero-photo reveal">
+      <div class="ring"></div>
+      <div class="shot"><img src="img/hero.jpg" alt="Аліна Суздальська — психолог та коуч" /></div>
+      <div class="tag"><span class="dot"></span><span>Веду набір на консультації</span></div>
     </div>
   </div>
-  <canvas id="waves"></canvas>
 </section>
 
-<!-- 3D CAROUSEL -->
-<section class="gallery" id="gallery">
-  <div class="wrap g-head reveal">
-    <p class="eyebrow" style="display:inline-block;">Галерея</p>
-    <h2>Моменти спокою</h2>
-    <p>Гортайте, тягніть або гортайте стрілками. Світло, у якому легше дихати.</p>
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marquee">
+    <span>Тривога <b>·</b> Самооцінка <b>·</b> Стосунки <b>·</b> Вигорання <b>·</b> Пошук себе <b>·</b> Спокій <b>·</b> Опора <b>·</b> Ясність <b>·</b> </span>
+    <span>Тривога <b>·</b> Самооцінка <b>·</b> Стосунки <b>·</b> Вигорання <b>·</b> Пошук себе <b>·</b> Спокій <b>·</b> Опора <b>·</b> Ясність <b>·</b> </span>
   </div>
-  <div class="wrap">
-    <div class="carousel" id="carousel">
-      <div class="stage" id="stage"></div>
-      <button class="c-btn c-prev" id="prev" aria-label="Попереднє фото"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
-      <button class="c-btn c-next" id="next" aria-label="Наступне фото"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
-    </div>
-    <div class="caption" id="caption"></div>
-    <div class="dots" id="dots"></div>
-  </div>
-</section>
+</div>
 
 <!-- ABOUT -->
 <section class="block" id="about">
   <div class="wrap about-grid">
-    <div class="reveal">
-      <p class="eyebrow">Про мене</p>
-      <h2 class="display" style="font-size:clamp(2rem,4.5vw,3rem); margin-bottom:1.4rem;">Аліна Суздальська</h2>
-      <p>Я — <strong>психолог та коуч особистісного розвитку</strong>. Уже понад сім років супроводжую людей у моменти, коли всередині багато напруги, сумнівів чи відчуття, що «щось іде не так».</p>
-      <p>Поєдную <strong>психологічну глибину й коучингову дію</strong>: ми не лише розуміємо причини, а й вибудовуємо конкретні кроки. Без оцінок і тиску — тільки ваш темп.</p>
+    <div class="about-photo reveal"><img src="img/p4.jpg" alt="Аліна Суздальська" /></div>
+    <div class="about-text reveal">
+      <p class="eyebrow" style="display:inline-block; margin-bottom:1rem;">Про мене</p>
+      <h2 class="display" style="font-size:clamp(2rem,4.6vw,3rem); margin-bottom:1.4rem;">Тепло, з якого починаються зміни</h2>
+      <p>Уже понад сім років супроводжую людей у моменти, коли всередині багато напруги, сумнівів чи відчуття, що «щось іде не так».</p>
+      <p>У роботі поєдную <strong>психологічну глибину й коучингову дію</strong>: ми не лише розуміємо причини, а й вибудовуємо конкретні кроки. Без оцінок і тиску — тільки ваш темп і ваша історія.</p>
+      <div class="pull">«Ви не зламані. Ви — людина, якій зараз потрібна підтримка. І це нормально.»</div>
       <p>Моя мета — щоб після наших зустрічей у вас було більше <strong>ясності, спокою та довіри до себе</strong>.</p>
-    </div>
-    <div class="glass quote-card reveal">
-      <div class="mark">&ldquo;</div>
-      <blockquote>Ви не зламані. Ви — людина, якій зараз потрібна підтримка. І це нормально.</blockquote>
-      <cite>— Аліна Суздальська</cite>
-    </div>
-  </div>
-  <div class="wrap">
-    <div class="stats reveal">
-      <div><div class="n" data-count="7" data-suffix="+">0</div><div class="l">років практики</div></div>
-      <div><div class="n" data-count="500" data-suffix="+">0</div><div class="l">проведених сесій</div></div>
-      <div><div class="n" data-count="100" data-suffix="%">0</div><div class="l">конфіденційність</div></div>
     </div>
   </div>
 </section>
@@ -288,23 +278,64 @@
       <p>Обираємо формат під ваш запит — від разової консультації до системного супроводу.</p>
     </div>
     <div class="cards">
-      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.35-9-8.5C1.5 8 4 4.5 7.5 5 9.5 5.3 11 7 12 8.5 13 7 14.5 5.3 16.5 5 20 4.5 22.5 8 21 12.5 19 16.65 12 21 12 21Z"/></svg></div><h3>Тривога та стрес</h3><p>Заспокоюємо внутрішнє напруження й повертаємо відчуття стабільності.</p></div>
-      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><h3>Самооцінка</h3><p>Знаходимо опору всередині й вчимося цінувати себе без умов.</p></div>
-      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 11c1.66 0 3-1.34 3-3s-1.34-3-3-3M8 11C6.34 11 5 9.66 5 8s1.34-3 3-3m0 8c-3 0-5 2-5 5m18 0c0-3-2-5-5-5"/></svg></div><h3>Стосунки</h3><p>Вибудовуємо здорові межі та справжню близькість.</p></div>
-      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v4m0 12v4m10-10h-4M6 12H2m15-7-3 3M9 15l-3 3m0-12 3 3m6 6 3 3"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Криза та вигорання</h3><p>Проходимо складні періоди й відновлюємо ресурс і сенс.</p></div>
-      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h4l2 6 4-14 2 6h6"/></svg></div><h3>Коучинг цілей</h3><p>Перетворюємо «хочу змін» на чіткий план і реальні кроки.</p></div>
-      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3a6 6 0 0 0-6 6c0 2.5 1.5 4 2.5 5.5.5.8.5 1.5.5 2.5h6c0-1 0-1.7.5-2.5C16.5 13 18 11.5 18 9a6 6 0 0 0-6-6Z"/><path d="M9 21h6"/></svg></div><h3>Пошук себе</h3><p>Про сенси, покликання та власний шлях — «хто я і чого хочу».</p></div>
+      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.35-9-8.5C1.5 8 4 4.5 7.5 5 9.5 5.3 11 7 12 8.5 13 7 14.5 5.3 16.5 5 20 4.5 22.5 8 21 12.5 19 16.65 12 21 12 21Z"/></svg></div><h3>Тривога та стрес</h3><p>Заспокоюємо внутрішнє напруження, вчимося помічати тригери й повертати відчуття стабільності.</p></div>
+      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><h3>Самооцінка</h3><p>Знаходимо опору всередині, працюємо з внутрішнім критиком і вчимося цінувати себе без умов.</p></div>
+      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 11c1.66 0 3-1.34 3-3s-1.34-3-3-3M8 11C6.34 11 5 9.66 5 8s1.34-3 3-3m0 8c-3 0-5 2-5 5m18 0c0-3-2-5-5-5"/></svg></div><h3>Стосунки</h3><p>Розбираємося з межами, залежністю від чужої думки та вибудовуємо здорову близькість.</p></div>
+      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v4m0 12v4m10-10h-4M6 12H2m15-7-3 3M9 15l-3 3m0-12 3 3m6 6 3 3"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Криза та вигорання</h3><p>Проходимо складні періоди й точки «більше так не можу», відновлюємо ресурс і сенс.</p></div>
+      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h4l2 6 4-14 2 6h6"/></svg></div><h3>Коучинг цілей</h3><p>Перетворюємо «хочу змін» на чіткий план: цінності, пріоритети та реальні кроки.</p></div>
+      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3a6 6 0 0 0-6 6c0 2.5 1.5 4 2.5 5.5.5.8.5 1.5.5 2.5h6c0-1 0-1.7.5-2.5C16.5 13 18 11.5 18 9a6 6 0 0 0-6-6Z"/><path d="M9 21h6"/></svg></div><h3>Пошук себе</h3><p>Відповідаємо на «хто я і чого хочу насправді» — про сенси, покликання та власний шлях.</p></div>
     </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="block gallery" id="gallery">
+  <div class="wrap g-top reveal">
+    <div>
+      <p class="eyebrow" style="display:inline-block; margin-bottom:1rem;">Галерея</p>
+      <h2 class="display" style="font-size:clamp(2rem,4.6vw,3.1rem);">Моменти спокою</h2>
+    </div>
+    <div class="g-controls">
+      <button class="g-btn" id="gPrev" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <button class="g-btn" id="gNext" aria-label="Вперед"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+  <div class="g-track" id="gTrack">
+    <div class="g-item"><img src="img/p1.jpg" alt="Аліна Суздальська 1" loading="lazy"></div>
+    <div class="g-item"><img src="img/p2.jpg" alt="Аліна Суздальська 2" loading="lazy"></div>
+    <div class="g-item"><img src="img/p3.jpg" alt="Аліна Суздальська 3" loading="lazy"></div>
+    <div class="g-item"><img src="img/p5.jpg" alt="Аліна Суздальська 4" loading="lazy"></div>
+    <div class="g-item"><img src="img/p6.jpg" alt="Аліна Суздальська 5" loading="lazy"></div>
+    <div class="g-item"><img src="img/p7.jpg" alt="Аліна Суздальська 6" loading="lazy"></div>
+    <div class="g-item"><img src="img/p4.jpg" alt="Аліна Суздальська 7" loading="lazy"></div>
+  </div>
+  <div class="wrap"><div class="g-line"><i id="gLine"></i></div></div>
+</section>
+
+<!-- STATS -->
+<section class="block">
+  <div class="wrap stats reveal">
+    <div><div class="n" data-count="7" data-suffix="+">0</div><div class="l">років практики</div></div>
+    <div><div class="n" data-count="500" data-suffix="+">0</div><div class="l">проведених сесій</div></div>
+    <div><div class="n" data-count="100" data-suffix="%">0</div><div class="l">конфіденційність</div></div>
+  </div>
+</section>
+
+<!-- QUOTE BAND -->
+<section class="block band">
+  <div class="wrap reveal">
+    <blockquote>Дозвольте собі просто бути — решта прийде.</blockquote>
+    <cite>Аліна Суздальська</cite>
   </div>
 </section>
 
 <!-- CONTACT -->
 <section class="block contact" id="contact">
   <div class="wrap">
-    <div class="glass contact-inner reveal">
+    <div class="contact-inner reveal">
       <p class="eyebrow" style="display:inline-block;">Перший крок</p>
-      <h2 class="display">Готові почати?</h2>
-      <p>Напишіть мені — і ми оберемо зручний час для знайомства. Перша зустріч ні до чого не зобов’язує.</p>
+      <h2 class="display" style="margin-top:1rem;">Готові почати?</h2>
+      <p>Напишіть мені — і ми оберемо зручний час для знайомства. Перша зустріч ні до чого не зобов’язує, це можливість відчути, чи комфортно вам зі мною.</p>
       <div class="contact-actions">
         <a class="btn" href="mailto:hello@alina-suzdalska.com">Написати на пошту</a>
         <a class="btn ghost" href="https://t.me/" target="_blank" rel="noopener">Написати в Telegram</a>
@@ -328,154 +359,64 @@
 (function(){
   const root = document.documentElement;
 
-  /* ---------- THEME ---------- */
+  /* THEME */
   const saved = localStorage.getItem('alina-theme');
-  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const prefersDark = matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
   root.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
   document.getElementById('themeToggle').addEventListener('click', () => {
     const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    localStorage.setItem('alina-theme', next);
-    readWaveColors();
+    root.setAttribute('data-theme', next); localStorage.setItem('alina-theme', next);
   });
 
-  /* ---------- NAV + PROGRESS ---------- */
+  /* NAV + PROGRESS */
   const nav = document.getElementById('nav'), progress = document.getElementById('progress');
   const onScroll = () => {
-    nav.classList.toggle('scrolled', window.scrollY > 24);
-    const h = document.documentElement.scrollHeight - window.innerHeight;
-    progress.style.width = (h>0 ? (window.scrollY/h)*100 : 0) + '%';
+    nav.classList.toggle('scrolled', scrollY > 24);
+    const h = document.documentElement.scrollHeight - innerHeight;
+    progress.style.width = (h>0 ? (scrollY/h)*100 : 0) + '%';
   };
   onScroll(); addEventListener('scroll', onScroll, {passive:true});
 
-  /* ---------- REVEAL ---------- */
+  /* REVEAL */
   const io = new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
-  document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4*80)+'ms';io.observe(el);});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3*70)+'ms';io.observe(el);});
 
-  /* ---------- COUNTERS ---------- */
+  /* COUNTERS */
   const cio = new IntersectionObserver((es)=>{es.forEach(e=>{
-    if(!e.isIntersecting) return; const el=e.target, t=+el.dataset.count, sfx=el.dataset.suffix||''; const t0=performance.now();
+    if(!e.isIntersecting) return; const el=e.target, t=+el.dataset.count, sfx=el.dataset.suffix||'', t0=performance.now();
     const tick=(n)=>{const p=Math.min((n-t0)/1400,1); el.textContent=Math.round((1-Math.pow(1-p,3))*t)+sfx; if(p<1) requestAnimationFrame(tick);};
     requestAnimationFrame(tick); cio.unobserve(el);
-  });},{threshold:.5});
+  });},{threshold:.6});
   document.querySelectorAll('[data-count]').forEach(c=>cio.observe(c));
 
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  /* ---------- WAVES CANVAS (HTML5) ---------- */
-  const wc = document.getElementById('waves'), wctx = wc.getContext('2d');
-  let W, H, waveColors = [];
-  function readWaveColors(){
-    const cs = getComputedStyle(root);
-    waveColors = [cs.getPropertyValue('--wave-1').trim(), cs.getPropertyValue('--wave-2').trim(), cs.getPropertyValue('--wave-3').trim()];
-  }
-  function sizeWaves(){ const dpr=Math.min(devicePixelRatio||1,2); W=wc.clientWidth; H=wc.clientHeight; wc.width=W*dpr; wc.height=H*dpr; wctx.setTransform(dpr,0,0,dpr,0,0); }
-  readWaveColors(); sizeWaves(); addEventListener('resize', sizeWaves);
-  const layers = [
-    {amp:22, len:0.010, speed:0.020, y:0.55},
-    {amp:30, len:0.008, speed:0.014, y:0.70},
-    {amp:40, len:0.006, speed:0.009, y:0.86},
-  ];
-  function drawWaves(t){
-    wctx.clearRect(0,0,W,H);
-    layers.forEach((L,i)=>{
-      wctx.beginPath(); wctx.moveTo(0,H);
-      for(let x=0;x<=W;x+=6){
-        const y = H*L.y + Math.sin(x*L.len + t*L.speed + i)*L.amp + Math.sin(x*L.len*2.3 + t*L.speed*1.5)*L.amp*0.35;
-        wctx.lineTo(x,y);
-      }
-      wctx.lineTo(W,H); wctx.closePath();
-      wctx.fillStyle = waveColors[i] || 'rgba(0,0,0,.2)'; wctx.fill();
-    });
-  }
+  /* GALLERY: arrows + drag + progress + autoplay */
+  const track = document.getElementById('gTrack'), line = document.getElementById('gLine');
+  const step = () => { const it = track.querySelector('.g-item'); return it ? it.getBoundingClientRect().width + 19 : 300; };
+  document.getElementById('gNext').addEventListener('click', ()=>track.scrollBy({left: step(), behavior:'smooth'}));
+  document.getElementById('gPrev').addEventListener('click', ()=>track.scrollBy({left:-step(), behavior:'smooth'}));
+  function updLine(){ const max = track.scrollWidth - track.clientWidth; const p = max>0 ? track.scrollLeft/max : 0;
+    const w = Math.max(12, (track.clientWidth/track.scrollWidth)*100); line.style.width = w + '%';
+    const travel = (100 - w) / w * 100; line.style.transform = `translateX(${p*travel}%)`; }
+  track.addEventListener('scroll', updLine, {passive:true}); addEventListener('resize', updLine); updLine();
 
-  /* ---------- STARS/FIREFLIES (dark) ---------- */
-  const sc = document.getElementById('stars'), sctx = sc.getContext('2d');
-  let SW, SH, dots=[];
-  function sizeStars(){ const dpr=Math.min(devicePixelRatio||1,2); SW=innerWidth; SH=innerHeight; sc.width=SW*dpr; sc.height=SH*dpr; sctx.setTransform(dpr,0,0,dpr,0,0);
-    dots = Array.from({length: 70}, (_,i)=>({ x:Math.random()*SW, y:Math.random()*SH, r:Math.random()*1.6+.4, s:Math.random()*.4+.1, ph:Math.random()*6.28 })); }
-  sizeStars(); addEventListener('resize', sizeStars);
-  function drawStars(t){
-    sctx.clearRect(0,0,SW,SH);
-    const cs = getComputedStyle(root); const col = cs.getPropertyValue('--accent').trim();
-    dots.forEach(d=>{ d.y -= d.s; if(d.y< -5){ d.y=SH+5; d.x=Math.random()*SW; }
-      const a = 0.35 + Math.sin(t*0.002 + d.ph)*0.3;
-      sctx.beginPath(); sctx.arc(d.x, d.y, d.r, 0, 6.29);
-      sctx.fillStyle = col.startsWith('#') ? hexA(col, a) : col; sctx.globalAlpha = Math.max(0,a); sctx.fill(); sctx.globalAlpha=1;
-    });
-  }
-  function hexA(hex,a){ const n=hex.replace('#',''); const v=n.length===3?n.split('').map(c=>c+c).join(''):n; const r=parseInt(v.substr(0,2),16),g=parseInt(v.substr(2,2),16),b=parseInt(v.substr(4,2),16); return `rgba(${r},${g},${b},${a})`; }
+  let down=false, sx=0, sl=0, moved=false;
+  track.addEventListener('pointerdown', e=>{ down=true; moved=false; sx=e.clientX; sl=track.scrollLeft; track.classList.add('drag'); track.setPointerCapture(e.pointerId); });
+  track.addEventListener('pointermove', e=>{ if(!down) return; const d=e.clientX-sx; if(Math.abs(d)>4) moved=true; track.scrollLeft = sl - d; });
+  const up = ()=>{ down=false; track.classList.remove('drag'); };
+  track.addEventListener('pointerup', up); track.addEventListener('pointercancel', up);
+  track.addEventListener('click', e=>{ if(moved){ e.preventDefault(); e.stopPropagation(); } }, true);
 
-  let raf;
-  function loop(t){ drawWaves(t); if(root.getAttribute('data-theme')==='dark') drawStars(t); raf=requestAnimationFrame(loop); }
+  /* gentle autoplay */
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce){ drawWaves(0); } else { raf=requestAnimationFrame(loop); }
-
-  /* ---------- 3D COVERFLOW CAROUSEL ---------- */
-  const photos = [
-    {src:'img/p1.jpg', cap:'Світло, у якому легше дихати'},
-    {src:'img/p2.jpg', cap:'Момент тиші'},
-    {src:'img/p3.jpg', cap:'Погляд усередину'},
-    {src:'img/p4.jpg', cap:'Ясність і спокій'},
-    {src:'img/p5.jpg', cap:'Дозволити собі бути'},
-    {src:'img/p6.jpg', cap:'Тепло присутності'},
-    {src:'img/p7.jpg', cap:'Простір для себе'},
-  ];
-  const stage = document.getElementById('stage'), dotsEl = document.getElementById('dots'), captionEl = document.getElementById('caption');
-  const n = photos.length; let active = 0;
-  const slides = photos.map((p,i)=>{
-    const s = document.createElement('div'); s.className='slide';
-    const img = document.createElement('img'); img.src=p.src; img.alt='Аліна Суздальська — фото '+(i+1); img.loading='lazy';
-    s.appendChild(img); s.addEventListener('click',()=>{ if(i!==active){ go(i);} });
-    stage.appendChild(s); return s;
-  });
-  photos.forEach((_,i)=>{ const b=document.createElement('button'); b.addEventListener('click',()=>go(i)); dotsEl.appendChild(b); });
-  const dotBtns = [...dotsEl.children];
-
-  function layout(){
-    slides.forEach((s,i)=>{
-      let off = i - active;
-      if(off > n/2) off -= n; if(off < -n/2) off += n;
-      const abs = Math.abs(off);
-      const spacing = Math.min(window.innerWidth*0.26, 260);
-      const tx = off * spacing;
-      const ry = off * -22;
-      const scale = Math.max(0.62, 1 - abs*0.16);
-      const tz = -abs * 160;
-      s.style.transform = `translateX(${tx}px) translateZ(${tz}px) rotateY(${ry}deg) scale(${scale})`;
-      s.style.opacity = abs > 3 ? 0 : 1 - abs*0.16;
-      s.style.zIndex = String(50 - abs);
-      s.style.filter = abs===0 ? 'none' : 'brightness(.82)';
-      s.style.pointerEvents = abs > 3 ? 'none' : 'auto';
-    });
-    dotBtns.forEach((b,i)=>b.classList.toggle('active', i===active));
-    captionEl.textContent = photos[active].cap;
-  }
-  function go(i){ active = (i%n+n)%n; layout(); }
-  function next(){ go(active+1); } function prev(){ go(active-1); }
-  document.getElementById('next').addEventListener('click', next);
-  document.getElementById('prev').addEventListener('click', prev);
-  addEventListener('keydown', e=>{ if(e.key==='ArrowRight') next(); if(e.key==='ArrowLeft') prev(); });
-  addEventListener('resize', layout);
-
-  /* drag / swipe */
-  const car = document.getElementById('carousel'); let down=false, sx=0, moved=false;
-  const start=x=>{down=true;sx=x;moved=false; stopAuto();};
-  const move=x=>{ if(!down) return; if(Math.abs(x-sx)>60){ (x<sx?next():prev()); down=false; moved=true; } };
-  const end=()=>{ down=false; startAuto(); };
-  car.addEventListener('pointerdown', e=>start(e.clientX));
-  car.addEventListener('pointermove', e=>move(e.clientX));
-  car.addEventListener('pointerup', end); car.addEventListener('pointerleave', end);
-
-  /* autoplay (pauses on hover / offscreen) */
   let auto=null;
-  function startAuto(){ if(auto||reduce) return; auto=setInterval(next, 4200); }
-  function stopAuto(){ clearInterval(auto); auto=null; }
-  car.addEventListener('mouseenter', stopAuto); car.addEventListener('mouseleave', startAuto);
-  const gio = new IntersectionObserver(es=>es.forEach(e=> e.isIntersecting? startAuto(): stopAuto()), {threshold:.2});
+  function play(){ if(auto||reduce) return; auto=setInterval(()=>{ const max=track.scrollWidth-track.clientWidth;
+    if(track.scrollLeft >= max-4) track.scrollTo({left:0,behavior:'smooth'}); else track.scrollBy({left:step(),behavior:'smooth'}); }, 4200); }
+  function stop(){ clearInterval(auto); auto=null; }
+  track.addEventListener('pointerenter', stop); track.addEventListener('pointerleave', play);
+  const gio = new IntersectionObserver(es=>es.forEach(e=> e.isIntersecting? play(): stop()), {threshold:.25});
   gio.observe(document.getElementById('gallery'));
-
-  layout();
 })();
 </script>
 </body>
