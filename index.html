@@ -48,8 +48,7 @@
   .btn.ghost { background: transparent; color: var(--ink); border:1px solid var(--line); box-shadow:none; }
   .btn.ghost:hover { background: var(--paper); border-color: var(--accent); }
 
-  .bg-grad { position: fixed; inset:0; z-index:-3; background: radial-gradient(1100px 640px at 82% -10%, var(--glow), transparent 62%), radial-gradient(820px 520px at -5% 108%, var(--glow), transparent 58%), linear-gradient(180deg, var(--bg), var(--bg-2)); }
-  #dust { position: fixed; inset:0; z-index:-2; pointer-events:none; }
+  .bg-grad { position: fixed; inset:0; z-index:-2; background: radial-gradient(1100px 640px at 82% -10%, var(--glow), transparent 62%), radial-gradient(820px 520px at -5% 108%, var(--glow), transparent 58%), linear-gradient(180deg, var(--bg), var(--bg-2)); }
   .grain { position: fixed; inset:0; z-index:-1; pointer-events:none; opacity:.045; mix-blend-mode:multiply;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
@@ -165,7 +164,6 @@
 <body>
 
 <div class="bg-grad"></div>
-<canvas id="dust"></canvas>
 <div class="grain"></div>
 <div class="progress" id="progress"></div>
 
@@ -402,76 +400,6 @@
     addEventListener('scroll', ()=>{ if(!ticking){ requestAnimationFrame(upd); ticking=true; } }, {passive:true});
     upd();
   }
-
-  /* ---------- DEEP 3D LIGHT DUST ---------- */
-  (function dust(){
-    const cv = document.getElementById('dust'); if(!cv) return;
-    const ctx = cv.getContext('2d');
-    let W, H, dpr;
-
-    // soft warm particle sprite (pre-rendered → cheap, blurry edges)
-    const sprite = document.createElement('canvas'); sprite.width = sprite.height = 64;
-    const sx = sprite.getContext('2d');
-    const g = sx.createRadialGradient(32,32,0,32,32,32);
-    g.addColorStop(0,'rgba(206,146,104,0.95)');
-    g.addColorStop(0.35,'rgba(198,132,88,0.38)');
-    g.addColorStop(1,'rgba(198,132,88,0)');
-    sx.fillStyle = g; sx.fillRect(0,0,64,64);
-
-    let parts = [];
-    function build(){
-      const n = Math.max(36, Math.min(96, Math.round(W*H/15000)));
-      parts = Array.from({length:n}, ()=>{
-        const z = Math.random();                 // 0 = далеко, 1 = близько
-        const bokeh = Math.random() < 0.14;       // кілька великих м'яких «плям» глибини
-        return {
-          x: Math.random()*W, y: Math.random()*H, z,
-          size: (bokeh ? 46 + Math.random()*70 : 4 + Math.random()*11) * (0.5 + z),
-          a:    (bokeh ? 0.05 + Math.random()*0.06 : 0.12 + Math.random()*0.26) * (0.4 + z*0.6),
-          vy:   (0.05 + Math.random()*0.16) * (0.4 + z),
-          vx:   (Math.random()-0.5) * 0.12,
-          ph:   Math.random()*6.283
-        };
-      });
-    }
-    function size(){ dpr = Math.min(devicePixelRatio||1, 2); W = innerWidth; H = innerHeight;
-      cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); build(); }
-    size(); addEventListener('resize', size);
-
-    let tx=0, ty=0, mx=0, my=0, t=0, running=true;
-    addEventListener('pointermove', e=>{ tx = e.clientX/W - 0.5; ty = e.clientY/H - 0.5; }, {passive:true});
-
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function draw(parallax){
-      ctx.clearRect(0,0,W,H);
-      for(const p of parts){
-        const par = parallax ? 52 * p.z : 0;      // ближче → більший паралакс = відчуття глибини
-        const dx = p.x - mx*par, dy = p.y - my*par;
-        ctx.globalAlpha = p.a;
-        ctx.drawImage(sprite, dx - p.size/2, dy - p.size/2, p.size, p.size);
-      }
-      ctx.globalAlpha = 1;
-    }
-    function frame(){
-      if(!running) return;
-      mx += (tx-mx)*0.05; my += (ty-my)*0.05; t += 0.005;
-      for(const p of parts){
-        p.y -= p.vy; p.x += p.vx + Math.sin(t + p.ph)*0.05;
-        if(p.y < -p.size){ p.y = H + p.size; p.x = Math.random()*W; }
-        if(p.x < -p.size) p.x = W + p.size; else if(p.x > W + p.size) p.x = -p.size;
-      }
-      draw(true);
-      requestAnimationFrame(frame);
-    }
-    if(reduce){ draw(false); }
-    else {
-      document.addEventListener('visibilitychange', ()=>{
-        if(document.hidden){ running = false; }
-        else if(!running){ running = true; requestAnimationFrame(frame); }
-      });
-      requestAnimationFrame(frame);
-    }
-  })();
 })();
 </script>
 </body>
