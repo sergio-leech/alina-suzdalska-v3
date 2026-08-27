@@ -67,7 +67,7 @@
 
   /* ---------- HERO ---------- */
   .hero { padding: clamp(8rem,15vw,11rem) 0 clamp(4rem,7vw,6rem); }
-  .hero-grid { display:grid; grid-template-columns: 1.05fr .95fr; gap: clamp(2rem,5vw,5rem); align-items:center; }
+  .hero-grid { display:grid; grid-template-columns: 1fr 1.04fr; gap: clamp(2rem,5vw,5rem); align-items:center; }
   .hero .kicker { display:inline-flex; align-items:center; gap:.7rem; margin-bottom:1.5rem; }
   .hero .kicker::before { content:""; width:34px; height:1px; background:var(--accent); }
   .hero h1 { font-size: clamp(3rem, 8vw, 5.8rem); }
@@ -79,30 +79,10 @@
   .hero-meta .v { font-size:.74rem; letter-spacing:.05em; color:var(--muted); text-transform:uppercase; }
 
   .hero-photo { position:relative; justify-self:center; }
-  .hero-photo .frame { position:relative; width: min(420px, 82vw); aspect-ratio: 4/5; border-radius: 240px 240px var(--r) var(--r); overflow:hidden; box-shadow: var(--shadow); background:var(--paper); z-index:2; }
+  .hero-photo .frame { position:relative; width: min(540px, 90vw); aspect-ratio: 4/5; border-radius: 300px 300px var(--r) var(--r); overflow:hidden; box-shadow: var(--shadow); background:var(--paper); z-index:2; }
   .hero-photo .frame img { width:100%; height:100%; object-fit:cover; object-position:center 20%; will-change: transform; }
   .hero-photo .outline { position:absolute; inset:-16px; border:1px solid var(--line); border-radius: 260px 260px 30px 30px; z-index:1; }
-  .hero-photo .card { position:absolute; left:-1.5rem; bottom:2.4rem; z-index:3; background: var(--paper); border:1px solid var(--line); border-radius:14px; padding:.8rem 1.1rem; box-shadow: var(--shadow-sm); display:flex; align-items:center; gap:.65rem; }
-  .hero-photo .card .dot { width:9px;height:9px;border-radius:50%; background:var(--sage); box-shadow:0 0 0 0 color-mix(in srgb,var(--sage) 60%,transparent); animation:pulse 2.4s infinite; }
-  @keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--sage) 55%,transparent)}70%{box-shadow:0 0 0 11px transparent}100%{box-shadow:0 0 0 0 transparent}}
-  .hero-photo .card span { font-size:.78rem; color:var(--muted); }
-  /* rotating seal */
-  .seal { position:absolute; right:-1.6rem; top:-1.6rem; width:104px; height:104px; z-index:4; }
-  .seal svg { width:100%; height:100%; animation: spin 18s linear infinite; }
-  .seal text { font-family: var(--font-body); font-size:8.2px; letter-spacing:2.1px; fill: var(--ink); text-transform:uppercase; font-weight:600; }
-  .seal .mid { position:absolute; inset:0; display:grid; place-items:center; }
-  .seal .mid i { width:44px; height:44px; border-radius:50%; background:var(--accent); color:#fff; display:grid; place-items:center; box-shadow: var(--shadow-sm); }
-  .seal .mid svg { width:20px; height:20px; animation:none; }
-  @keyframes spin { to { transform: rotate(360deg); } }
   @media (max-width: 940px){ .hero-grid{ grid-template-columns:1fr; } .hero .lead{ max-width:none; } }
-
-  /* ---------- MARQUEE divider ---------- */
-  .marquee { border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:1.15rem 0; overflow:hidden; white-space:nowrap; background: rgba(252,248,241,.4); }
-  .marquee-track { display:inline-flex; gap:2.6rem; animation: slide 34s linear infinite; will-change: transform; }
-  .marquee:hover .marquee-track { animation-play-state: paused; }
-  .marquee span { font-family:var(--font-display); font-style:italic; font-size:1.3rem; color:var(--muted); }
-  .marquee span b { color:var(--accent); font-style:normal; }
-  @keyframes slide { to { transform: translateX(-50%); } }
 
   /* ---------- NUMBERED SPLIT SECTIONS ---------- */
   .section { padding: var(--pad) 0; }
@@ -147,13 +127,13 @@
   @media (max-width:1000px){ .cards{grid-template-columns:1fr 1fr;} }
   @media (max-width:560px){ .cards{grid-template-columns:1fr;} }
 
-  /* ---------- FULL-BLEED QUOTE BAND ---------- */
-  .band { position:relative; min-height: 62vh; display:grid; place-items:center; text-align:center; overflow:hidden; }
-  .band img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 30%; z-index:0; }
-  .band::after { content:""; position:absolute; inset:0; z-index:1; background: linear-gradient(180deg, rgba(30,22,16,.62), rgba(30,22,16,.72)); }
-  .band .q { position:relative; z-index:2; color:#F7EFE4; padding: 5rem 1.5rem; width:min(760px,90vw); }
-  .band blockquote { font-family:var(--font-display); font-style:italic; font-size: clamp(1.7rem,4vw,2.7rem); line-height:1.32; }
-  .band cite { display:block; margin-top:1.6rem; font-style:normal; font-size:.78rem; letter-spacing:.22em; text-transform:uppercase; color:#E7C9AE; }
+  /* ---------- QUOTE SECTION (whole photo + quote) ---------- */
+  .quoteband .qb-grid { display:grid; grid-template-columns: .82fr 1.18fr; gap: clamp(2rem,5vw,4.5rem); align-items:center; }
+  .qb-photo img { width:100%; height:auto; border-radius: var(--r); box-shadow: var(--shadow); background: var(--paper); }
+  .qb-text .mark { font-family:var(--font-display); font-size:4rem; color:var(--accent); line-height:.4; }
+  .qb-text blockquote { font-family:var(--font-display); font-style:italic; font-size: clamp(1.6rem,3.6vw,2.5rem); line-height:1.36; margin:.7rem 0 1.3rem; }
+  .qb-text cite { font-style:normal; font-size:.78rem; letter-spacing:.22em; text-transform:uppercase; color:var(--accent); }
+  @media (max-width: 860px){ .quoteband .qb-grid{ grid-template-columns:1fr; } .qb-photo{ max-width:420px; margin:0 auto; } }
 
   /* stats */
   .stats { display:grid; grid-template-columns: repeat(3,1fr); gap:2rem; text-align:center; }
@@ -178,7 +158,7 @@
   .reveal.in { opacity:1; transform:none; }
   .media .pic img.zin { transform: scale(1.12); transition: transform 1.4s var(--ease); }
   .media .pic img.zin.in { transform: scale(1); }
-  @media (prefers-reduced-motion: reduce){ .reveal{opacity:1;transform:none;} html{scroll-behavior:auto;} .marquee-track{animation:none;} .seal svg{animation:none;} .media .pic img.zin{transform:none;} }
+  @media (prefers-reduced-motion: reduce){ .reveal{opacity:1;transform:none;} html{scroll-behavior:auto;} .media .pic img.zin{transform:none;} }
 </style>
 </head>
 <body>
@@ -218,24 +198,10 @@
     </div>
     <div class="hero-photo reveal">
       <div class="outline"></div>
-      <div class="seal">
-        <svg viewBox="0 0 120 120"><defs><path id="cp" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"/></defs>
-          <text><textPath href="#cp">Записатися на консультацію • спокій та опора • </textPath></text></svg>
-        <span class="mid"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></i></span>
-      </div>
       <div class="frame"><img src="img/hero.jpg" alt="Аліна Суздальська — психолог та коуч" data-parallax="0.03" /></div>
-      <div class="card"><span class="dot"></span><span>Веду набір на консультації</span></div>
     </div>
   </div>
 </section>
-
-<!-- MARQUEE -->
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track" id="marquee">
-    <span>Тривога&nbsp; <b>✦</b> &nbsp;Самооцінка&nbsp; <b>✦</b> &nbsp;Стосунки&nbsp; <b>✦</b> &nbsp;Вигорання&nbsp; <b>✦</b> &nbsp;Пошук себе&nbsp; <b>✦</b> &nbsp;Спокій&nbsp; <b>✦</b> &nbsp;Опора&nbsp; <b>✦</b> &nbsp;Ясність&nbsp; <b>✦</b> &nbsp;</span>
-    <span>Тривога&nbsp; <b>✦</b> &nbsp;Самооцінка&nbsp; <b>✦</b> &nbsp;Стосунки&nbsp; <b>✦</b> &nbsp;Вигорання&nbsp; <b>✦</b> &nbsp;Пошук себе&nbsp; <b>✦</b> &nbsp;Спокій&nbsp; <b>✦</b> &nbsp;Опора&nbsp; <b>✦</b> &nbsp;Ясність&nbsp; <b>✦</b> &nbsp;</span>
-  </div>
-</div>
 
 <!-- 01 · ABOUT -->
 <section class="section" id="about">
@@ -299,12 +265,15 @@
   </div>
 </section>
 
-<!-- QUOTE BAND -->
-<section class="band reveal">
-  <img src="img/p5.jpg" alt="" aria-hidden="true" />
-  <div class="q">
-    <blockquote>Дозвольте собі просто бути — і побачите, скільки сили з’являється, коли перестаєш боротися із собою.</blockquote>
-    <cite>Аліна Суздальська</cite>
+<!-- QUOTE SECTION -->
+<section class="section quoteband">
+  <div class="wrap qb-grid">
+    <div class="qb-photo reveal"><img src="img/p5.jpg" alt="Аліна Суздальська" /></div>
+    <div class="qb-text reveal">
+      <div class="mark">&ldquo;</div>
+      <blockquote>Дозвольте собі просто бути — і побачите, скільки сили з’являється, коли перестаєш боротися із собою.</blockquote>
+      <cite>Аліна Суздальська</cite>
+    </div>
   </div>
 </section>
 
